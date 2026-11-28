@@ -7,7 +7,7 @@ description: Create, review, or update a convention governing one recurring
 license: MIT
 metadata:
   generatedBy: "@devel-solid/agentscli"
-  generatorVersion: 0.9.4
+  generatorVersion: 0.9.5
 ---
 
 # Maintain project conventions

@@ -9,7 +9,7 @@ This guide is for developing and releasing the package. To use agentscli in your
 
 ## Development
 
-Requires Git, Node.js 22, 24, or 26 and the exact pnpm version declared in `package.json`. Bootstrap the standalone package manager from the repository root with the [official installer](https://pnpm.io/installation), without npm or Corepack.
+Requires Git, a Node.js version supported by `package.json`, and the exact pnpm version declared there. Use the development Node.js version pinned in `.nvmrc`; CI and publication read the same file. Bootstrap the standalone package manager from the repository root with the [official installer](https://pnpm.io/installation), without npm or Corepack.
 
 PowerShell:
 
