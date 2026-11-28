@@ -7,7 +7,7 @@ description: Create, review, or update a convention governing one recurring
 license: MIT
 metadata:
   generatedBy: "@devel-solid/agentscli"
-  generatorVersion: 0.9.6
+  generatorVersion: 0.9.7
 ---
 
 # Maintain project conventions
@@ -50,6 +50,8 @@ During ordinary authorship, keep the requested convention focused and propose de
 
 Start from the concrete difficulty in applying the agreement: what question or decision remains ambiguous? Choose an example that resolves it, then choose how to present that information. Input and output can clarify a transformation, annotated code can explain an abstraction, an explained scenario can delimit an exception, and a table can compare alternatives or conditions. These are possible uses, not a mapping from subjects to required formats. Explain the relevant difference in positive and negative examples rather than leaving the reader to infer the rule from code. Keep examples consistent with the established agreement and limited to the detail needed to understand it.
 
+Ground the rule and its exceptions in verified project agreements; teach them with hypothetical, generic situations. Concrete means enough detail to decide between plausible outcomes, not a reproduction of the project's implementation or the incident that prompted the convention. Avoid carrying project-specific field, endpoint, table, class, or file names into examples. Retain an exact technical literal when that literal is itself the agreed choice, such as an extension or option spelling. Choose each example for the decision it clarifies rather than reusing a fixed topic or stock scenario. Read the writing-problem index's guidance on generic situations when separating a project agreement from its motivating incident.
+
 Teach the decision with concrete examples wherever the reader could plausibly choose incorrectly. For responsibility boundaries, exceptions, precedence, transformations, and non-obvious technical rules, include the relevant input or situation, the compliant outcome, a plausible inadequate alternative, and why the difference matters. Use complete before/after documents when a structural change is the point. Do not call an unexplained snippet or a restatement of the rule an example.
 
 For example, "do not share fixture state" alone leaves shallow copies ambiguous. Show two factory results, mutate a nested array in the first, and show that the second remains empty; explain why copying only the outer object fails. This teaches the implementation boundary without prescribing a fixture library.
@@ -62,13 +64,15 @@ Each convention starts with YAML containing required nonempty string `trigger` a
 
 Preserve existing review fields when editing content. They describe the version actually reviewed, so changing a trigger, H1, body, example, or path makes the old receipt stale without any manual reset. Do not stamp or invalidate a receipt, advance its policy version, or run the review filter merely because authorship or its checker succeeded. Discover agentscli-optimize-conventions when the user requests that distinct review operation. New conventions can omit both fields; a split source's receipt must not be treated as proof that each new target was reviewed.
 
-Use verified project facts within the authorized convention. When an authorized title change requires a canonical filename rename, update references within this skill's target scope; rebuild the convention index mechanically as part of completing the change.
+Use verified project facts to establish the authorized convention's agreement and scope. When an authorized title change requires a canonical filename rename, update references within this skill's target scope; rebuild the convention index mechanically as part of completing the change.
 
 ## Review and validate
 
 Review the prose semantically: does it describe a recurring agreement, use clear and precise language, give applicable criteria, and fit the actual subject and authorized scope? Check for contradictions and unsupported choices. Apply the document to a plausible task and a competing interpretation: can the reader distinguish the compliant outcome using the document alone? Saying that a technical rule is already clear does not demonstrate that it can be applied. For each added example, can the reader now make a decision that was ambiguous before? Does it add context rather than repeat the rule in other words? Does its presentation make the information easier to understand, or merely rearrange it? Revise or remove additions without an informative gain; check the accuracy of their details and keep the explanation proportional. In a batch, review those reasons across the files: repeated form alone is not a defect, and varied form alone is not evidence of quality. Keep rules that are already clear concise; enrich rules whose application remains ambiguous.
 
 For responsibility, apply the convention to a task needing its main agreement and another needing only a suspected secondary agreement. Split independent decisions within the approved scope; retain conditions necessary to interpret the same rule. Check that examples distinguish actual alternatives and do not introduce unverified policies. Report unresolved contradictions instead of deciding them through wording changes.
+
+Check that each example stands on its stated hypothetical situation without knowledge of the project's current implementation or incident history. Replace incidental project identifiers and details with a generic situation that still teaches the same decision. Preserve exact literals that define the agreement; generalizing the example must not weaken or change the rule.
 
 After edits rerun the checker. Scripts prove only mechanically decidable checks; do not approximate editorial quality with keyword searches, mandatory sections, or example counts.
 
