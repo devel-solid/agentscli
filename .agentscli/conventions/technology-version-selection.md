@@ -1,5 +1,5 @@
 ---
-trigger: Read before adopting or choosing maintenance lines and updates for packages, language runtimes, or other technologies.
+trigger: Read before adopting or updating technologies and direct dependencies declared by the project.
 reviewedHash: 'fbbaeb7e612232881b39e3dc01bb1b94f959b2600b83c0d7aa2eef6f110ffacc'
 reviewPolicyVersion: '1'
 ---
@@ -7,6 +7,12 @@ reviewPolicyVersion: '1'
 # Technology version selection
 
 When adopting or updating packages, language runtimes, or other technologies, choose in two stages: first the maintenance line, then the applicable stable version within it. Use the maintainer's published line boundaries; do not assume every major version has a single support cycle. This policy governs adopted technologies, not the CLI's own release numbering.
+
+## Selection scope
+
+Limit the research and version-selection list to technologies and direct dependencies explicitly declared in the project's manifests or runtime configuration, including development dependencies and workspace manifests. Dependencies brought in only by another dependency are transitive and do not enter this list; their presence in a lockfile or audit output does not make them direct dependencies. This policy does not authorize declaring a transitive dependency directly or adding overrides or resolutions to control its version.
+
+For example, if the project declares package A and A depends on B, evaluate A; do not add B as a separate candidate. If a security advisory about B affects A, evaluate a corrected release of A and report any remaining blocker. Adding B or forcing its version would expand the scope. If the project also declares B directly, evaluate B as a direct dependency.
 
 Before choosing a line or version, whoever makes the selection must proactively research current published security advisories and vulnerability databases for the technology and candidate versions. This research is required for every selection, without waiting for the user to report a vulnerability or request a security check. Verify affected version ranges, applicability to the project, and available fixes before accepting a candidate.
 
