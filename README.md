@@ -112,6 +112,7 @@ If setup is incomplete, repeat `init`. For a damaged existing installation, see 
 
 ## Documentation and help
 
+- [Contributing](CONTRIBUTING.md#development): after cloning this repository, install the prerequisites and run `node scripts/setup.mjs` to install dependencies, configure the pre-push hook, and run checks.
 - [Usage guide](https://github.com/devel-solid/agentscli/blob/main/docs/usage.md): convention format, authoring examples, installation recovery, and offline scripts.
 - [Refactor an existing collection](https://github.com/devel-solid/agentscli/blob/main/docs/usage.md#refactor-an-existing-collection): proposed reorganizations and review state.
 - [Report an issue](https://github.com/devel-solid/agentscli/issues).

@@ -9,7 +9,7 @@ This guide is for developing and releasing the package. To use agentscli in your
 
 ## Development
 
-Requires Node.js 22, 24, or 26 and the exact pnpm version declared in `package.json`. Bootstrap the standalone package manager from the repository root with the [official installer](https://pnpm.io/installation), without npm or Corepack.
+Requires Git, Node.js 22, 24, or 26 and the exact pnpm version declared in `package.json`. Bootstrap the standalone package manager from the repository root with the [official installer](https://pnpm.io/installation), without npm or Corepack.
 
 PowerShell:
 
@@ -29,15 +29,15 @@ sh /tmp/install-pnpm.sh
 
 Open a new terminal after installation. If an older pnpm shadows the standalone executable, inspect its location before removing it; `corepack disable pnpm` removes Corepack's pnpm/pnpx shims while preserving its other managers. On Windows, `Get-Command pnpm -All` shows command precedence. Confirm `pnpm --version` matches the manifest pin.
 
-Then, from the repository root:
+After cloning, prepare the checkout with one command from the repository root:
 
 ```sh
-pnpm ci
-pnpm run setup
-pnpm run check
+node scripts/setup.mjs
 ```
 
-`setup` configures the Git pre-push hook. `check` runs type, formatting, unit, and resource checks; CI uses the same gate. `pnpm ci` validates the lockfile, cleans the installation, and installs with a frozen lockfile. For everyday dependency installation, use `pnpm install`; checks fail on a stale installation instead of installing implicitly. Use `pnpm exec` for one-off local tools.
+Setup verifies Node, Git, the pinned pnpm version, and the existing hooks configuration. It then runs `pnpm ci --prod=false` to install dependencies including development tools from the frozen lockfile, configures the Git pre-push hook, and runs `pnpm run check`. Checks cover types, formatting, unit tests, and resources; pre-push and CI use the same gate. Setup stops at the first failure and reports which steps remain pending. Resolve the reported problem and rerun the same command; an existing custom `core.hooksPath` is preserved and must be resolved before setup can proceed.
+
+Use the direct Node command for a new or stale checkout: it needs no installed project dependencies. The `pnpm run setup` alias runs the same script when dependencies are already current, but pnpm's `verifyDepsBeforeRun: error` can block that alias before the script starts. For everyday dependency installation, use `pnpm install`; checks and hooks fail on a stale installation instead of installing implicitly. Use `pnpm exec` for one-off local tools.
 
 `pnpm-workspace.yaml` configures this single package; it declares no subpackages. Dependency versions are saved exactly, only esbuild may run an installation script, and the default store and supply-chain protections remain enabled. Review dependency changes in `pnpm-lock.yaml`; its generated formatting belongs to pnpm. The pnpm line was adopted with an explicit exception to the project's technology maturity period to provide a native release flow without starting on a line nearing end of support.
 
